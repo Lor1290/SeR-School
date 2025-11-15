@@ -1,0 +1,165 @@
+--- COMANDI ---
+
+- enable		-> #		-> passa a "user privilege EXEC"	
+- disable		-> >		-> passa a "user EXEC"
+
+- configure terminal		-> (config)#		-> passa a "global configuration"
+- interface vlan1		-> (config-if)#		-> passa a "interface configuration"
+- exit				-> (config)		-> ritorna alla configurazione di gerarchia precedente
+- line console 0			-> (config-line)#	-> passa a "line configuration"	
+- end	  (CTRL+Z)			-> #				-> ritorna da qualsiasi configurazione a "user privilege EXEC"
+
+- show ip interface brief	-> visualizza la configurazione IP dello switch
+- ipconfig 					-> mostra configurazione IP
+
+- traceroute <IP4>		-> ?
+- ping <IP4>			-> svolge un test di connettività su un certo indirizzo dato
+- show <command>			-> mostra informazioni a riguardo del comando digitato	
+- description <<command>>	-> restituisce lo scopo di un'interfaccia
+
+- ? 		-> HELP		-> se usato senza argomenti, torna la lista dei comandi eseguibili, altrimenti
+					   ritorna la lista dei parametri e utilizzi di un comando. Posso anche cercare
+					   comandi usando <<in?>> e mi tornera tutti i comandi che iniziano con in e finiscono
+					   con una certa stringa di caratteri. Per vedere argomenti e parametri, come detto 
+					   prima, posso invece scrivere <<interface ?>>
+					   
+- clock set hour day month 		-> permette di settare l'orologio secondo le nostre necessità	
+- hostname name			-> cambia il nome del dispositivo
+- no hostname 			-> riporta al nome del dispositivo predefinito
+		
+- password pwd			-> imposta una password all'utente (bisogna essere in line console n)
+- enable secret pwd 		-> imposta una password per la configurazione globale	
+- service password-encryption 	-> crittografia delle varie password
+
+- show running-config 		-> mostra la configurazione corrente
+- show startup-config			-> mostra la configurazione globale
+- reload					-> ricarica le configurazioni globali
+- erase startup-config		-> cancella la configurazione globale
+- erase running-config		-> cancella la configurazione corrente	
+
+- show device 				-> mostra la configurazione del dispositivo
+- show hostname 				-> mostra l'hostname
+
+- interface vlan 1			-> connetti all'interfaccia vlan (virtual lan 1)
+- ip address <IP4> <SUBM>		-> configura l'indirizzo IP e la Subnet Mask>
+- no shutdown 				-> salva le configurazioni
+
+- copy running-config startup-config		-> copy the running-configuration to the startup-configuration				   			
+
+
+--- ABBREVIAZIONI ---
+
+- configure terminal 		-> conf t
+- copy run start			-> copy running-config startup-config
+
+- TAB 				-> completa nome parziale di un comando
+- BACKSPACE			-> cancella il carattere a sinistra.
+- CTRL+D 				-> cancella il carattere dove si trova il cursore
+- CTRL+K 				-> cancella tutti i caratteri dal cursore fino alla fine della riga
+- ESC+D				-> cancella tutti i caratteri dal cursore fino alla fine della parola
+- CTRL+U 				-> cancella tutti i caratteri dal cursore fino all'inizio della riga di comando
+- CTRL+W 				-> cancella tutti i caratteri dal cursore fino all'inizio della parola
+- CTRL+A				-> sposta il cursore all'inizio della riga
+- CTRL+R				-> sposta il cursore alla fine della riga
+
+- CTRL+SHIFT+6			-> esce dalla richiesta DNS (dopo, per esempio, errata immissione di un comando)
+
+
+
+Configurazione CLI CIOS:
+In generale, quando lavoriamo sui nostri dispositivi (Router, Switch, ecc...)
+possiamo andare a lavorare in diversi modi. Per esempio:
+
+- Possiamo mettere un cavo e connetterci alla console
+- Possiamo lavorarci dal browser
+- Possiamo usare una configurazione da remoto sicura (SSH) o poco stabile (Telnet)
+- Possiamo connetterci via la rete telefonica
+
+e cosi via andando... Sui modelli CIOS, lavoreremo principalmente usando 
+la modalità "console". Adesso, ci sono due modalità di accesso sul CIOS: 
+
+- user EXEC (raffigurata dal simbolo >) serve per l'esecuzione dei comandi di base 
+  in Router CISCO
+- privilage user EXEC (raffigurata dal simbolo #) serve per l'esecuzione di commandi
+  amministratore (come la configurazione stessa dello switch).
+
+Configurazione "global" CISCO:
+
+In cisco
+prima di poter accedere a qualsiasi modalità di configurazione dobbiamo accedere alla configurazione globale,
+identificata dal simbolo <nome device>(config)# Da qui, poi, potremmo passare agli altri tipi di configurazione, 
+come:
+
+- Modalità di configurazione a line 		-> utilizzata per l'accesso a SSH, Telnet e AUX
+- Modalità di configurazione a interfaccia  -> utilizzata per configurare interfaccia di rete Router o porte switch
+
+Per poter accedere alla console, collego un PC allo switch usando il cavo "console". Visto che mi trovo in user EXEC
+(con pochi privilegi) e non user privilege EXEC, uno dei pochi comandi che posso usare è <<enable>>. Facendo ciò entrerò
+in "user privilege EXEC". 
+
+Successivamente, avendo più comandi, e volendo raggiungere un "livello" esecutivo più alto, posso entrare nella global
+configuration mode semplicemente scrivendo <<configure terminal>>. Posso entrare anche nelle sottocategorie da me prece-
+dentalmente descritte. usando <<interface vlan1>> sono entrato in "interface configuration". Se uso un certo comando, devo
+controllare di essere nella modalità esecutiva corretta.
+
+con <<disale>> posso tornare alla modalità "user EXEC". Per ritornare, invece, dalla "configure terminal" alla "privilege 
+EXEC" basterà trascrivere <<exit>>. Con <<line console 0>> possono invece andare a configurare la linea di gestione a cui si 
+vuole accedere. <<exit>> può anche essere usato se si vuole passare da una modalità di configurazione secondaria alla 
+configurazione globale. Se si vuole però passare dalla configurazione secondaria alla privilege mode, basterà digitare <<end>>
+
+Ovviamente, si può passare da una modalità di configurazione ad un altra, usando per esempio <<interface FastEthernet 0/1>> 
+posso saltare da un "configure line" ad un "configure interface". Mettiamo, adesso, usasi <<line console 0>>; dentro questa 
+"sotto configurazione", posso scrivere <<exit>> per ritornare alla configurazione globale. Stessa cosa con <<line vty 0 15>>
+
+-- <<line console 0>> 	-> console terminal
+-- <<line vyt 0 15>>  	-> virtual terminal
+-- <<interface Vlan 1>> 	-> vlan interfaccia
+-- <<interface FastEthernet 0/1>>	-> interfaccia Fast Ethernet
+
+La sintassi generica di un comando su Cisco IOS è la seguente:
+
+- switch> show ip protocols
+- switch> ping 192.168.10.5
+
+formata da: 
+- un prompt (switch>)
+- il nome del comando (show)
+- uno spazio dopo il comando
+- parole chiave (ip)
+- argomenti (non sempre) protocols
+
+Adesso, un'altra attività che possiamo fare è configurare l'orologio nel nostro switch. Per fare ciò possiamo, possiamo
+in primis vedere l'orologio e le informazioni a suo riguardo digitando il comando <<show clock>>. Dopo ciò, possiamo
+andare a cambiare le informazioni a riguardo dell'orologio usando il comando <clock "set 24-h4-time" "day" "month">>.
+Dopo averlo configurato secondo le nostre necessità, e andando a richiamare <<show clock>> potremmo vedere le modifiche 
+da noi applicate 
+
+Altri comandi interessanti che possiamo scrivere sono per esempio <<show version>> per vedere la versione del nostro IOS
+sullo switch. Dopo ciò andiamo a configurare il nostro orologio usando il comando <<clock set 15:00:00 Nov 11 2000>>. è 
+anche possibile configurare il nostro dispositivo usando un PC portatile e (al posto di usare un console cable per connetterci
+allo switch) useremo invece un micro-USB cable.
+
+Il prossimo processo che tratteremo è come modificare il proprio nome dello "switch". Adesso. Dopo essere entrati in modalità 
+di configurazione globale, andremo poi a scrivere <<hostname name>> per cambiare il nome del dispositivo. Se vogliamo riportare
+lo switch alla configurazione predefinita, possiamo usare il domano <<no hostname>>
+
+Se invece, vogliamo proteggere il nostro dispositivo, dobbiamo fare i seguenti procedimenti. Per prima cosa, entriamo in modalità
+<<enable>> e successivamente entrimao in <<line console 0>> (se co fossero più dispositivi, potrebbe non essere la console 0, ma
+avendo solo un PC connesso, questo problema non ce lo abbiamo). Dopo ciò, andiamo a scrivere <<password  pwd>> per impostare la
+nostra password ed infine <<login>>. Dopo aver scritto <<end>> questa procedura sarà completata. Se non volessimo mettere la password
+solo al user EXEC (user generico console 0) ma anche alla user privilege EXEC, allora dobbiamo configurare la password globale. Per far
+ciò scriviamo <<configure t>> <<enable secret pwd>> <<exit>>. Dopo aver fatto ciò, avremo impostato anche tale password
+
+Questo processo può essere fatto per tutte le interfacce. Se volessimo proteggere, per esempio, il VTY, scriveremo <<line vty 0 15>> 
+e le procedure precedentemente viste con <<line console 0>>. Per rendere più sicure tutte queste password, andiamo poi a crittografare 
+utilizzando il comando <<service password-encryption>> (ovviamente eseguito in modalità di configurazione globale).
+
+Per finire, con <<show running-config>> possiamo vedere la configurazione corrente e le varie password. Se volessimo, poi, inviare un
+messaggio di banner per chiunque provi ad accedere a tale dispositivo, possiamo usare il comando <<banner motd #message#>> per riprodurre
+tale messaggio dopo ogni tentativo di accesso.
+
+Mettiamo, dopo tutte queste modifiche, di voler salvare le modifiche precedentemente introdotte. Per fare ciò, entriamo in "privilege
+EXEC mode" e scriviamo <<copy running-config startup-config>>. Per visualizzare il ciò posso navigare con "dir", per vedere i file 
+presenti sul dispositivo. con "cd" posso ovviamente muovermi tra queste cartelle
+
+Se volessimo, poi, vedere una configurazione "veloce" della nostra configurazione internet dello switch, possiamo usare <show ip interface brief>
